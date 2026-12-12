@@ -4,7 +4,7 @@
 
 * **Nombre de la aplicación:** FastEat
 * **PRD seleccionado:** PRD — Plataforma de pedidos y administración de menú con geolocalización en tiempo real
-* **Estudiante:** Diego Moya Olvera
+* **Estudiante:** ERICK ENRIQUE GARCIA HERNANDEZ
 * **Carrera:** Ingeniería en Sistemas — Instituto Tecnológico de Querétaro (ITQ)
 * **Periodo escolar:** Agosto – Diciembre 2026
 * **Repositorio:** `https://github.com/l25140187-dotcom/FastEat-.git`
@@ -22,13 +22,13 @@
 
 ## 3. Matriz de Requisitos Técnicos
 
-| Módulo / Requisito | Estado | Implementación en el Proyecto |
-| :--- | :---: | :--- |
-| **Autenticación / Selección de Rol** | Implementado (Selección de rol) | `RoleSelectionFragment` con `OnRoleSelectedListener` manejado en `MainActivity` para dirigir a `UserMenuFragment` o `AdminFragment` *(sin login de credenciales por usuario/correo en la versión actual)*. |
-| **Persistencia NoSQL / Storage** | Implementado | **Cloud Firestore** (`FirebaseFirestore`) en `OrderRepository` y repositorios de menú sobre las colecciones `ordenes` y `menu_items`, con carga de imágenes remotas vía `Glide` (`foto_url`). |
-| **Ubicación / GPS** | Implementado | `LocationRepository` y `UserMenuFragment` con solicitud de permisos (`ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION`) y validación de radio de **3 km**. |
-| **Notificaciones FCM** | Pendiente / No configurado | Solicitud de permiso `POST_NOTIFICATIONS` en Android 13+ (`TIRAMISU`) preparada en `UserMenuFragment`; integración completa de Firebase Cloud Messaging por confirmar en el código base. |
-| **Arquitectura MVVM** | Implementado | Separación en capas `model` (`MenuItem`, `Order`, `OrderItem`), `repository` (`OrderRepository`, `LocationRepository`, etc.), `viewmodel` (`OrderViewModel`, `MenuViewModel` con `LiveData` / `MediatorLiveData`) y `ui` (`Fragment`). |
+| Módulo / Requisito                   |             Estado              | Implementación en el Proyecto                                                                                                                                                                                                          |
+|:-------------------------------------|:-------------------------------:|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Autenticación / Selección de Rol** | Implementado (Selección de rol) | `RoleSelectionFragment` con `OnRoleSelectedListener` manejado en `MainActivity` para dirigir a `UserMenuFragment` o `AdminFragment` *(sin login de credenciales por usuario/correo en la versión actual)*.                             |
+| **Persistencia NoSQL / Storage**     |          Implementado           | **Cloud Firestore** (`FirebaseFirestore`) en `OrderRepository` y repositorios de menú sobre las colecciones `ordenes` y `menu_items`, con carga de imágenes remotas vía `Glide` (`foto_url`).                                          |
+| **Ubicación / GPS**                  |          Implementado           | `LocationRepository` y `UserMenuFragment` con solicitud de permisos (`ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION`) y validación de radio de **3 km**.                                                                             |
+| **Notificaciones FCM**               |   Pendiente / No configurado    | Solicitud de permiso `POST_NOTIFICATIONS` en Android 13+ (`TIRAMISU`) preparada en `UserMenuFragment`; integración completa de Firebase Cloud Messaging por confirmar en el código base.                                               |
+| **Arquitectura MVVM**                |          Implementado           | Separación en capas `model` (`MenuItem`, `Order`, `OrderItem`), `repository` (`OrderRepository`, `LocationRepository`, etc.), `viewmodel` (`OrderViewModel`, `MenuViewModel` con `LiveData` / `MediatorLiveData`) y `ui` (`Fragment`). |
 
 ---
 
