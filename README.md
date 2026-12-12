@@ -36,11 +36,11 @@
 
 * **Selección de Rol (`RoleSelectionFragment`):**
 
-  ![Pantalla de selección de rol](docs/screendshorts/PruebaREADME.jpeg)
+  ![Pantalla de selección de rol](docs/screendshorts/PruebaREADME4.jpeg)
 
 * **Vista de Usuario y Menú (`UserMenuFragment`):**
 
-  ![Vista de usuario con validación de radio de 3 km y menú](docs/screendshorts/PruebaREADME2.jpeg)
+  ![Vista de usuario con validación de radio de 3 km y menú](docs/screendshorts/PruebaREADME5.jpeg)
 
 * **Panel de Administrador (`AdminFragment`):**
 
