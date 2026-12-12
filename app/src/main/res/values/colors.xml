@@ -1,5 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Base System Colors -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- FastEat Modern Dark Theme Palette -->
+    <!-- Backgrounds -->
+    <color name="bg_dark">#121212</color>
+    <color name="surface_dark">#1E1E1E</color>
+    <color name="surface_elevated_dark">#262626</color>
+    <color name="surface_card">#1E1E1E</color>
+
+    <!-- Primary Accent (Appetizing Warm Orange) -->
+    <color name="primary_orange">#FF6B35</color>
+    <color name="primary_orange_variant">#D9531E</color>
+    <color name="on_primary">#FFFFFF</color>
+
+    <!-- Success / Delivery Range OK (Green) -->
+    <color name="color_success">#4CAF50</color>
+    <color name="color_success_bg">#1B3320</color>
+    <color name="color_success_stroke">#2E5D34</color>
+
+    <!-- Error / Out of Range (Soft Red) -->
+    <color name="color_error">#EF5350</color>
+    <color name="color_error_bg">#3D1E1E</color>
+    <color name="color_error_stroke">#7A2E2E</color>
+
+    <!-- Typography -->
+    <color name="text_primary">#F5F5F5</color>
+    <color name="text_secondary">#B0B0B0</color>
+    <color name="text_hint">#757575</color>
+    <color name="text_disabled">#555555</color>
+
+    <!-- Borders, Strokes & Dividers -->
+    <color name="divider_dark">#2E2E2E</color>
+    <color name="stroke_card">#2E2E2E</color>
+    <color name="stroke_focused">#FF6B35</color>
 </resources>

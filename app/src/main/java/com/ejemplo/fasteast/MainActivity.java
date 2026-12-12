@@ -172,76 +172,45 @@ public class MainActivity extends AppCompatActivity {
                 String key = getMenuKey(item);
                 int currentQty = getSafeQuantity(key);
 
-                LinearLayout row = new LinearLayout(this);
-                row.setOrientation(LinearLayout.HORIZONTAL);
-                row.setGravity(Gravity.CENTER_VERTICAL);
-                row.setLayoutParams(new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                        ViewGroup.LayoutParams.WRAP_CONTENT));
-                row.setPadding(0, dpToPx(10), 0, dpToPx(10));
+                View row = getLayoutInflater().inflate(R.layout.item_menu_dish, containerMenuItems, false);
 
-                // Foto del platillo desde foto_url con Glide
-                ImageView imgFoto = new ImageView(this);
-                int fotoSize = dpToPx(72);
-                LinearLayout.LayoutParams fotoParams = new LinearLayout.LayoutParams(fotoSize, fotoSize);
-                fotoParams.setMarginEnd(dpToPx(12));
-                imgFoto.setLayoutParams(fotoParams);
-                imgFoto.setScaleType(ImageView.ScaleType.CENTER_CROP);
-                imgFoto.setImageResource(android.R.drawable.ic_menu_gallery);
+                ImageView imgFoto = row.findViewById(R.id.imgFoto);
+                TextView tvCategoria = row.findViewById(R.id.tvCategoria);
+                TextView tvDish = row.findViewById(R.id.tvDish);
+                TextView tvDescripcion = row.findViewById(R.id.tvDescripcion);
+                Button btnMinus = row.findViewById(R.id.btnMinus);
+                TextView tvQty = row.findViewById(R.id.tvQty);
+                Button btnPlus = row.findViewById(R.id.btnPlus);
 
                 if (!TextUtils.isEmpty(item.getFoto_url())) {
                     Glide.with(this)
                             .load(item.getFoto_url().trim())
-                            .placeholder(android.R.drawable.ic_menu_gallery)
-                            .error(android.R.drawable.ic_menu_gallery)
+                            .placeholder(R.drawable.ic_restaurant)
+                            .error(R.drawable.ic_restaurant)
                             .into(imgFoto);
+                } else {
+                    imgFoto.setImageResource(R.drawable.ic_restaurant);
                 }
-
-                // Información del platillo: categoría, nombre, descripción y precio
-                LinearLayout infoLayout = new LinearLayout(this);
-                infoLayout.setOrientation(LinearLayout.VERTICAL);
-                LinearLayout.LayoutParams infoParams = new LinearLayout.LayoutParams(
-                        0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-                infoParams.setMarginEnd(dpToPx(8));
-                infoLayout.setLayoutParams(infoParams);
 
                 if (!TextUtils.isEmpty(item.getCategoria())) {
-                    TextView tvCategoria = new TextView(this);
+                    tvCategoria.setVisibility(View.VISIBLE);
                     tvCategoria.setText(item.getCategoria().trim().toUpperCase(Locale.getDefault()));
-                    tvCategoria.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
-                    tvCategoria.setTypeface(null, Typeface.BOLD);
-                    infoLayout.addView(tvCategoria);
+                } else {
+                    tvCategoria.setVisibility(View.GONE);
                 }
 
-                TextView tvDish = new TextView(this);
                 tvDish.setText(String.format(Locale.getDefault(), "%s ($%.2f)",
                         item.getNombre(), item.getPrecio()));
-                tvDish.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
-                tvDish.setTypeface(null, Typeface.BOLD);
-                infoLayout.addView(tvDish);
 
                 if (!TextUtils.isEmpty(item.getDescripcion())) {
-                    TextView tvDescripcion = new TextView(this);
+                    tvDescripcion.setVisibility(View.VISIBLE);
                     tvDescripcion.setText(item.getDescripcion().trim());
-                    tvDescripcion.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
-                    infoLayout.addView(tvDescripcion);
+                } else {
+                    tvDescripcion.setVisibility(View.GONE);
                 }
 
-                Button btnMinus = new Button(this);
-                btnMinus.setText("-");
-                btnMinus.setMinWidth(0);
-                btnMinus.setMinimumWidth(0);
-
-                TextView tvQty = new TextView(this);
                 tvQty.setTag("qty");
                 tvQty.setText(String.valueOf(currentQty));
-                tvQty.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
-                tvQty.setPadding(dpToPx(8), 0, dpToPx(8), 0);
-
-                Button btnPlus = new Button(this);
-                btnPlus.setText("+");
-                btnPlus.setMinWidth(0);
-                btnPlus.setMinimumWidth(0);
 
                 btnMinus.setOnClickListener(v -> {
                     int qty = getSafeQuantity(key);
@@ -260,11 +229,6 @@ public class MainActivity extends AppCompatActivity {
                     updateOrderTotal();
                 });
 
-                row.addView(imgFoto);
-                row.addView(infoLayout);
-                row.addView(btnMinus);
-                row.addView(tvQty);
-                row.addView(btnPlus);
                 containerMenuItems.addView(row);
             }
 
